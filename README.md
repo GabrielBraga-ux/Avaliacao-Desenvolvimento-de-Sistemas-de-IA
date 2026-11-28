@@ -1,5 +1,7 @@
 # Estante — recomendação de livros por temas
 
+**Integrantes:** Gabriel Braga Ledo Luduvico e Thiago Raniery
+
 A Estante responde à pergunta “o que posso ler se gosto de mar e mistério?”. Cada sugestão traz a pontuação e os temas em comum para que o leitor entenda a escolha.
 
 ## Executar com Docker
