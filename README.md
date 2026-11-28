@@ -52,7 +52,7 @@ Um leitor sem preferências ou sem correspondências recebe uma lista vazia. O l
 
 O arquivo `catalogo.json` contém 12 títulos fictícios, criados para esta atividade, classificados manualmente por tema. É um conjunto didático reproduzível. Na primeira inicialização a aplicação importa o catálogo para o SQLite. Itens cadastrados pela API passam a participar imediatamente das consultas.
 
-A filtragem baseada em conteúdo representa cada leitor e cada livro por um vetor binário. Cada posição corresponde a um tema, com valor 1 se ele estiver presente e 0 caso contrário. O modelo calcula a similaridade do cosseno diretamente com conjuntos:
+A filtragem baseada em conteúdo representa cada leitor e cada livro por um vetor binário. Cada posição corresponde a um tema, com valor 1 se ele estiver presente e 0 caso contrário. O modelo calcula a similaridade do cosseno diretamente com conjuntos;
 
 ```text
 afinidade = quantidade de temas em comum / √(quantidade de temas do leitor × quantidade de temas do livro)
