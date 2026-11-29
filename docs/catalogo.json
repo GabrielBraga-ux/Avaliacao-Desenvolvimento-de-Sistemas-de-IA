@@ -1,0 +1,88 @@
+[
+  {
+    "titulo": "O farol de cobre",
+    "temas": [
+      "mistério",
+      "mar",
+      "aventura"
+    ]
+  },
+  {
+    "titulo": "Cartas da maré",
+    "temas": [
+      "mar",
+      "romance"
+    ]
+  },
+  {
+    "titulo": "Órbita silenciosa",
+    "temas": [
+      "ficção científica",
+      "espaço"
+    ]
+  },
+  {
+    "titulo": "Jardins de Marte",
+    "temas": [
+      "ficção científica",
+      "espaço",
+      "natureza"
+    ]
+  },
+  {
+    "titulo": "O arquivo das sombras",
+    "temas": [
+      "mistério",
+      "história"
+    ]
+  },
+  {
+    "titulo": "Mapa de raízes",
+    "temas": [
+      "natureza",
+      "aventura"
+    ]
+  },
+  {
+    "titulo": "A última estação",
+    "temas": [
+      "romance",
+      "história"
+    ]
+  },
+  {
+    "titulo": "A chave da torre",
+    "temas": [
+      "fantasia",
+      "aventura"
+    ]
+  },
+  {
+    "titulo": "A floresta de vidro",
+    "temas": [
+      "fantasia",
+      "natureza"
+    ]
+  },
+  {
+    "titulo": "O relógio submerso",
+    "temas": [
+      "mistério",
+      "mar"
+    ]
+  },
+  {
+    "titulo": "Uma janela para Saturno",
+    "temas": [
+      "espaço",
+      "romance"
+    ]
+  },
+  {
+    "titulo": "Crônicas de um porto",
+    "temas": [
+      "história",
+      "mar"
+    ]
+  }
+]

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estante · Encontre sua próxima leitura</title>
+<style>
+:root{color-scheme:light;--ink:#143833;--paper:#fbfaf5;--line:#c5cfc5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}header,main,footer{max-width:970px;margin:auto;padding:1.25rem clamp(1rem,5vw,3rem)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line)}header strong{font: bold 1.6rem Georgia,serif}a{color:inherit}h1,h2,h3{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2.5rem,7vw,4.8rem);max-width:16ch;letter-spacing:-.04em;margin:1.2rem 0}fieldset{margin:1.8rem 0;padding:1.15rem;border:1px solid var(--line);border-radius:.45rem}legend{padding:0 .4rem;font-weight:650}.temas{display:flex;flex-wrap:wrap;gap:.6rem}.temas label{cursor:pointer;border:1px solid var(--line);padding:.45rem .85rem;border-radius:2rem}.temas label:has(:checked){background:var(--ink);color:white}.temas input{accent-color:#39776a}ol{padding:0;list-style:none}li{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;border-top:1px solid var(--line);padding:1rem 0}h3{font-size:1.4rem;margin:0}li small{grid-column:1/-1;font-size:.95rem}li strong{font-variant-numeric:tabular-nums}footer{border-top:1px solid var(--line);border-bottom:0;font-size:.9rem}
+</style></head>
+<body><header><strong>Estante</strong><a href="https://github.com/GabrielBraga-ux/Avaliacao-Desenvolvimento-de-Sistemas-de-IA">Projeto no GitHub</a></header>
+<main><h1>Encontre sua próxima leitura.</h1><p>Escolha os temas que você gosta de ler. A lista mostra até cinco livros por afinidade e os temas que explicam cada indicação.</p>
+<fieldset><legend>Meus temas</legend><div class="temas" id="temas"></div></fieldset>
+<h2>Livros recomendados</h2><p id="estado" role="status">Carregando o catálogo…</p><ol id="lista"></ol>
+</main><footer>Gabriel Braga Ledo Luduvico e Thiago Raniery</footer>
+<script type="module">
+const painel = document.querySelector("#temas");
+const lista = document.querySelector("#lista");
+const estado = document.querySelector("#estado");
+function exibir(livros) {
+  const perfil = new Set(Array.from(painel.querySelectorAll(":checked"), item => item.value));
+  const ranking = livros.map((livro, id) => {
+    const comuns = livro.temas.filter(tema => perfil.has(tema));
+    const afinidade = comuns.length ? comuns.length / Math.sqrt(perfil.size * livro.temas.length) : 0;
+    return {livro, id, comuns, afinidade};
+  }).filter(item => item.afinidade > 0)
+    .sort((a,b) => b.afinidade - a.afinidade || a.id - b.id).slice(0,5);
+  lista.replaceChildren();
+  estado.textContent = perfil.size ? ranking.length + " sugestões em um catálogo de " + livros.length + " livros." : "Selecione um tema para receber sugestões.";
+  for (const item of ranking) {
+    const linha = document.createElement("li");
+    const titulo = document.createElement("h3");
+    const nota = document.createElement("strong");
+    const temas = document.createElement("small");
+    titulo.textContent = item.livro.titulo;
+    nota.textContent = item.afinidade.toLocaleString("pt-BR",{style:"percent", maximumFractionDigits:1}) + " de afinidade";
+    temas.textContent = "Em comum · " + item.comuns.join(", ");
+    linha.append(titulo, nota, temas);
+    lista.append(linha);
+  }
+}
+try {
+  const resposta = await fetch("./catalogo.json");
+  if (!resposta.ok) throw Error();
+  const livros = await resposta.json();
+  for (const tema of [...new Set(livros.flatMap(l => l.temas))].sort((a,b) => a.localeCompare(b,"pt-BR"))) {
+    const rotulo = document.createElement("label");
+    const caixa = document.createElement("input");
+    caixa.type = "checkbox";
+    caixa.value = tema;
+    caixa.checked = ["mar","mistério"].includes(tema);
+    rotulo.append(caixa, " " + tema);
+    painel.append(rotulo);
+  }
+  painel.addEventListener("change", () => exibir(livros));
+  exibir(livros);
+} catch {
+  estado.textContent = "Falha ao carregar o catálogo. Atualize a página para tentar novamente.";
+}
+</script></body></html>

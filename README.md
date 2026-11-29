@@ -1,5 +1,9 @@
 # Estante — recomendação de livros por temas
 
+[Abrir a prévia interativa no navegador](https://gabrielbraga-ux.github.io/Avaliacao-Desenvolvimento-de-Sistemas-de-IA/)
+
+Na prévia, escolha temas para explorar o catálogo e comparar a afinidade de cada livro. A demonstração faz o cálculo no navegador. Os cadastros e a persistência em SQLite estão disponíveis ao executar a API.
+
 **Integrantes:** Gabriel Braga Ledo Luduvico e Thiago Raniery
 
 A Estante responde à pergunta “o que posso ler se gosto de mar e mistério?”. Cada sugestão traz a pontuação e os temas em comum para que o leitor entenda a escolha.
